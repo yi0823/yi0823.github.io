@@ -144,6 +144,8 @@ h2 { font-family: var(--font-display); font-weight: 700; font-size: clamp(1.8rem
 .ico svg { width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 .card h3 { font-family: var(--font-display); font-size: 1.3rem; margin: 0; }
 .card p { margin: 0; color: var(--muted); font-size: 15px; }
+.card .shots { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+.card .shots img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 8px; border: 1px solid var(--line); }
 .card .stack { margin: 0; }
 .card .stack li { font-size: 13px; padding: 4px 12px; background: var(--surface); border: 1px solid var(--line); color: var(--ink); }
 .open {
@@ -247,7 +249,7 @@ footer { padding-block: 28px calc(28px + env(safe-area-inset-bottom, 0px)); bord
       <div>
         <p class="hello rise" data-zh="你好，我是">Hello, I'm</p>
         <h1 class="rise d1">Choong Yi Xuan</h1>
-        <p class="role rise d2" data-zh="计算机科学学生 · <b>未来的开发者 &amp; AI 爱好者</b>">Computer Science student · <b>aspiring developer &amp; AI enthusiast</b></p>
+        <p class="role rise d2" data-zh="计算机科学学生 · <b>IT 支持与开发</b>">Computer Science student · <b>IT support &amp; development</b></p>
         <p class="intro rise d3" data-zh="我在新纪元大学学院读计算机科学。我用 Java、HTML、CSS 和 JavaScript 做项目，也喜欢自己学习新工具。我正在寻找 2027 年 2 月 1 日至 4 月 23 日、为期 12 周的实习机会。">I study Computer Science at New Era University College. I build projects in Java, HTML, CSS and JavaScript, and I enjoy teaching myself new tools. I am looking for a 12-week internship from 1 February to 23 April 2027.</p>
         <div class="cta rise d4">
           <a class="btn" href="#projects" data-zh="查看我的项目">View my projects</a>
@@ -290,7 +292,7 @@ footer { padding-block: 28px calc(28px + env(safe-area-inset-bottom, 0px)); bord
           <div><dt data-zh="就读专业">Studying</dt><dd data-zh="计算机科学文凭">Diploma in Computer Science</dd></div>
           <div><dt data-zh="学校">School</dt><dd data-zh="新纪元大学学院">New Era University College</dd></div>
           <div><dt>CGPA</dt><dd>3.87</dd></div>
-          <div><dt data-zh="语言">Languages</dt><dd data-zh="中文、马来文、英文">Chinese, Malay, English</dd></div>
+          <div><dt data-zh="语言">Languages</dt><dd data-zh="华语、马来文、英文">Mandarin, Malay, English</dd></div>
         </dl>
       </div>
     </div>
@@ -303,8 +305,8 @@ footer { padding-block: 28px calc(28px + env(safe-area-inset-bottom, 0px)); bord
       <div class="skills">
         <div class="group"><h3 data-zh="编程">Programming</h3><ul class="stack"><li>Java</li><li>JavaFX</li><li>Python</li></ul></div>
         <div class="group"><h3 data-zh="网页与数据库">Web &amp; database</h3><ul class="stack"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>SQL</li></ul></div>
-        <div class="group"><h3 data-zh="系统与网络">Systems &amp; networking</h3><ul class="stack"><li>Ubuntu Linux</li><li>Cisco Packet Tracer</li></ul></div>
-        <div class="group"><h3 data-zh="工具">Tools</h3><ul class="stack"><li>Git</li><li>GitHub</li><li>ChatGPT</li><li>Claude</li></ul></div>
+        <div class="group"><h3 data-zh="系统与网络">Systems &amp; networking</h3><ul class="stack"><li>Windows</li><li>Ubuntu Linux</li><li>LAN / WAN</li><li data-zh="VLAN 与子网划分">VLAN &amp; subnetting</li><li>Cisco Packet Tracer</li><li data-zh="基本电脑维护">Basic PC maintenance</li></ul></div>
+        <div class="group"><h3 data-zh="工具">Tools</h3><ul class="stack"><li>Microsoft Office</li><li>Git</li><li>GitHub</li><li>ChatGPT</li><li>Claude</li><li>Gemini</li></ul></div>
         <div class="group"><h3 data-zh="软技能">Soft skills</h3><ul class="stack"><li data-zh="团队合作">Teamwork</li><li data-zh="沟通能力">Communication</li><li data-zh="责任感">Responsibility</li><li data-zh="自学能力">Self-learning</li></ul></div>
       </div>
     </div>
@@ -321,6 +323,11 @@ footer { padding-block: 28px calc(28px + env(safe-area-inset-bottom, 0px)); bord
           <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="11" rx="4"/><path d="M8 10v5M5.5 12.5h5M15.5 11.5h.01M18 13.5h.01"/></svg></div>
           <h3 data-zh="Garden – JavaFX 游戏">Garden – JavaFX game</h3>
           <p data-zh="用 Java 和 JavaFX 开发的游戏，包含多个关卡、互动元素和小游戏。">A game I developed in Java with JavaFX. It has several game levels, interactive elements and mini-games.</p>
+          <div class="shots">
+            <img src="img/garden-level-1.png" width="622" height="343" loading="lazy" alt="Garden level 1: maze">
+            <img src="img/garden-level-2.png" width="430" height="237" loading="lazy" alt="Garden level 2: memory cards">
+            <img src="img/garden-level-3.png" width="430" height="237" loading="lazy" alt="Garden level 3: dodge trucks">
+          </div>
           <ul class="stack"><li>Java</li><li>JavaFX</li></ul>
           <a class="open" href="https://github.com/yi0823/the-garden" target="_blank" rel="noopener" data-zh="查看 →">View →</a>
         </article>
@@ -331,6 +338,13 @@ footer { padding-block: 28px calc(28px + env(safe-area-inset-bottom, 0px)); bord
           <p data-zh="小组项目：用 HTML、CSS 和 JavaScript 制作的旅游网站。我负责预订、付款，以及关于我们与联系页面。">A group project: a travel website built with HTML, CSS and JavaScript. I built the Booking, Payment and About &amp; Contact pages.</p>
           <ul class="stack"><li>HTML</li><li>CSS</li><li>JavaScript</li></ul>
           <a class="open" href="https://yi0823.github.io/wandernest/" target="_blank" rel="noopener" data-zh="查看 →">View →</a>
+        </article>
+
+        <article class="card" data-p="network">
+          <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="2.5"/><circle cx="5" cy="19" r="2.5"/><circle cx="19" cy="19" r="2.5"/><path d="M12 7.5v4M12 11.5L6.2 17M12 11.5L17.8 17"/></svg></div>
+          <h3 data-zh="诊所网络 – Packet Tracer">Clinic network – Packet Tracer</h3>
+          <p data-zh="课堂作业：用 VLSM 计算子网，并在 Cisco Packet Tracer 里搭建诊所网络拓扑和配置 VLAN。">A class assignment: I calculated VLSM subnets and built a clinic network topology with VLANs in Cisco Packet Tracer.</p>
+          <ul class="stack"><li>Cisco Packet Tracer</li><li>VLAN</li><li>VLSM</li></ul>
         </article>
 
         <article class="card" data-p="chatbot">
@@ -348,7 +362,7 @@ footer { padding-block: 28px calc(28px + env(safe-area-inset-bottom, 0px)); bord
   <section id="experience">
     <div class="wrap">
       <p class="kicker" data-zh="经历">Experience</p>
-      <h2 data-zh="学历与实习">Education and internship</h2>
+      <h2 data-zh="学历、经历与实习">Education, experience and internship</h2>
       <ol class="timeline">
         <li>
           <span class="when" data-zh="2024 年 6 月">June 2024</span>
@@ -356,9 +370,14 @@ footer { padding-block: 28px calc(28px + env(safe-area-inset-bottom, 0px)); bord
           <p data-zh="新纪元大学学院。课程包括网页设计、Linux 系统管理、网络和智能系统。获得学优奖学金，CGPA 3.87。">New Era University College. Courses include web design, Linux system administration, networking and intelligent systems. Recipient of the Academic Excellence Scholarship, CGPA 3.87.</p>
         </li>
         <li>
+          <span class="when" data-zh="2025 年 11 月 1 日">1 November 2025</span>
+          <h3 data-zh="义务小裁判 – 第 17 届 STEAM &amp; Robothon Challenge 2025">Volunteer junior judge – 17th STEAM &amp; Robothon Challenge 2025</h3>
+          <p data-zh="在八打灵再也 Bandar Utama 的 SJKC Puay Chai 2。我为参赛者评分，并记录他们的成绩。">At SJKC Puay Chai 2, Bandar Utama, Petaling Jaya. I gave scores to the participants and recorded their results.</p>
+        </li>
+        <li>
           <span class="when" data-zh="2027 年 2 月 1 日 – 4 月 23 日">1 February – 23 April 2027</span>
           <h3 data-zh="正在寻找实习">Looking for an internship</h3>
-          <p data-zh="为期 12 周的计算机科学实习，希望在真实的工作环境中学习新技能和新技术，尤其是 AI。">A 12-week Computer Science internship where I can learn new skills and technologies, especially in AI, in a real working environment.</p>
+          <p data-zh="为期 12 周的 IT 实习，希望在真实的工作环境中学习 IT 支持、网络和编程，以及新的技能和技术。">A 12-week IT internship where I can learn IT support, networking and programming, and other new skills and technologies, in a real working environment.</p>
         </li>
         <li>
           <span class="when" data-zh="2027 年 9 月">September 2027</span>
@@ -392,7 +411,7 @@ footer { padding-block: 28px calc(28px + env(safe-area-inset-bottom, 0px)); bord
 <script>
 (function () {
   // Put your GitHub profile link here to show a GitHub button in the Contact section.
-  var GITHUB_URL = "";
+  var GITHUB_URL = "https://github.com/yi0823";
 
   var UI = {
     en: { na: "Not added yet", overview: "Overview", does: "What it does", info: "Project info", role: "My role", code: "Source code", demo: "Demo / download", link: "Open link ↗", close: "Close", copy: "Copy email", manual: "Select the email and copy it", copied: "Copied" },
