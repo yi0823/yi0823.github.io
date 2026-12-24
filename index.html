@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Choong Yi Xuan portfolio</title>
+<meta name="claude:search" content="Bilingual (English and Chinese) personal portfolio website for a Malaysian Computer Science diploma student. Fixed top navigation with an EN/CN switch, an animated hero with a stick-figure avatar and floating tags, about, skills, project cards that open detail pop-ups, an education and internship timeline, and contact details. Light theme with orange accents. Also called a student portfolio or personal site.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* Layout: fixed bar (logo left; menu, EN/CN switch right). Hero is two columns with a stick-figure avatar. Then About, Skills, Projects (cards link to the project), Experience timeline, Contact. Single light look, orange accent. */
+:root {
+  color-scheme: light;
+  --bg: #fbfbfa;
+  --surface: #ffffff;
+  --ink: #1c1917;
+  --muted: #5f5a55;
+  --line: #ebe7e2;
+  --accent: #ff6b00;        /* fills, rings */
+  --accent-text: #b84700;   /* orange text on light backgrounds (readable) */
+  --accent-soft: #fff0e5;
+  --font-display: "Outfit", "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", "Segoe UI", system-ui, sans-serif;
+  --font-body: "Inter", "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+img { max-width: 100%; }
+html { scroll-behavior: smooth; scroll-padding-top: 84px; }
+body {
+  margin: 0; background: var(--bg); color: var(--ink);
+  font-family: var(--font-body); font-size: 16px; line-height: 1.65;
+}
+body.lock { overflow: hidden; }
+a { color: var(--accent-text); }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
+.wrap {
+  max-width: 1100px; margin: 0 auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+html[lang="zh-CN"] h1, html[lang="zh-CN"] h2, html[lang="zh-CN"] h3 { letter-spacing: 0; }
+
+/* Fixed navigation */
+.bar {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 50;
+  background: rgba(251, 251, 250, 0.9); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--line);
+  padding-top: env(safe-area-inset-top, 0px);
+}
+.bar .wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; gap: 16px; }
+.logo { font-family: var(--font-display); font-weight: 700; font-size: 1.25rem; color: var(--ink); text-decoration: none; }
+.logo span { color: var(--accent); }
+.right { display: flex; align-items: center; gap: 12px; }
+.menu { display: flex; gap: 2px; }
+.menu a {
+  color: var(--ink); text-decoration: none; font-size: 15px; font-weight: 500;
+  padding: 8px 12px; border-radius: 999px; transition: background 0.2s, color 0.2s;
+}
+.menu a:hover { background: var(--accent-soft); color: var(--accent-text); }
+.lang { display: inline-flex; border: 1px solid var(--line); border-radius: 999px; padding: 3px; background: var(--surface); }
+.lang button {
+  font: 600 13px var(--font-body); border: 0; background: transparent; color: var(--muted);
+  padding: 7px 14px; border-radius: 999px; cursor: pointer; min-height: 34px;
+}
+.lang button[aria-pressed="true"] { background: var(--accent); color: var(--ink); }
+.burger { display: none; background: none; border: 1px solid var(--line); border-radius: 10px; width: 44px; height: 44px; cursor: pointer; color: var(--ink); }
+.burger svg { width: 22px; height: 22px; }
+
+/* Hero */
+.hero { padding-top: calc(64px + env(safe-area-inset-top, 0px)); padding-bottom: 0; }
+.hero .wrap { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); align-items: center; gap: 48px; padding-block: 72px 80px; }
+.hello { font-family: var(--font-display); font-size: 1.3rem; font-weight: 500; color: var(--accent-text); margin: 0 0 4px; }
+h1 { font-family: var(--font-display); font-weight: 700; font-size: clamp(2.6rem, 7vw, 4.8rem); line-height: 1.03; letter-spacing: -0.03em; margin: 0 0 12px; text-wrap: balance; }
+.role { font-family: var(--font-display); font-size: clamp(1.15rem, 2.6vw, 1.5rem); font-weight: 500; margin: 0 0 20px; }
+.role b { background: linear-gradient(transparent 62%, rgba(255, 107, 0, 0.28) 62%); font-weight: 600; }
+.intro { color: var(--muted); max-width: 34rem; margin: 0 0 28px; font-size: 1.05rem; }
+.cta { display: flex; flex-wrap: wrap; gap: 12px; }
+.btn {
+  font: 600 15px var(--font-body); padding: 13px 24px; border-radius: 999px; cursor: pointer; text-decoration: none;
+  border: 2px solid var(--accent); background: var(--accent); color: var(--ink);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.btn:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(255, 107, 0, 0.28); }
+.btn.ghost { background: transparent; color: var(--ink); }
+
+.visual { position: relative; width: min(100%, 380px); aspect-ratio: 1; margin: 0 auto; }
+.avatar {
+  position: absolute; inset: 9%; border-radius: 50%;
+  background: var(--accent-soft); border: 6px solid var(--surface);
+  box-shadow: 0 0 0 3px var(--accent), 0 24px 50px rgba(255, 107, 0, 0.18);
+  display: grid; place-items: center; overflow: hidden;
+}
+.avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.doodle { width: 74%; height: auto; margin-top: 4%; }
+.doodle * { stroke: var(--ink); fill: none; stroke-width: 3.4; stroke-linecap: round; stroke-linejoin: round; }
+.doodle .face { fill: #fff; }
+.doodle .dot { fill: var(--ink); stroke: none; }
+.doodle .ground { stroke: var(--accent); }
+.tag {
+  position: absolute; background: var(--surface); border: 1px solid var(--line); border-radius: 999px;
+  padding: 8px 16px; font-size: 14px; font-weight: 600; box-shadow: 0 8px 22px rgba(28, 25, 23, 0.08);
+  display: inline-flex; align-items: center; gap: 8px; white-space: nowrap;
+  animation: float 5s ease-in-out infinite;
+}
+.tag::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); flex: none; }
+.t1 { top: 4%; left: -2%; }
+.t2 { top: 24%; right: -4%; animation-delay: -1.4s; }
+.t3 { bottom: 22%; left: -6%; animation-delay: -2.8s; }
+.t4 { bottom: 3%; right: 2%; animation-delay: -4s; }
+
+/* Sections */
+section { padding-block: 80px; }
+section.alt { background: var(--surface); border-block: 1px solid var(--line); }
+.kicker { font-weight: 600; font-size: 13px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent-text); margin: 0 0 8px; }
+h2 { font-family: var(--font-display); font-weight: 700; font-size: clamp(1.8rem, 4.5vw, 2.6rem); letter-spacing: -0.02em; line-height: 1.15; margin: 0 0 36px; }
+.hint { margin: -20px 0 28px; color: var(--muted); font-size: 15px; }
+
+.about { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 48px; align-items: start; }
+.about p { margin: 0 0 16px; color: var(--muted); max-width: 38rem; }
+.about p:first-child { color: var(--ink); font-size: 1.1rem; }
+.stack { display: flex; flex-wrap: wrap; gap: 10px; margin: 24px 0 0; padding: 0; list-style: none; }
+.stack li { background: var(--accent-soft); color: var(--accent-text); font-weight: 600; font-size: 14px; padding: 6px 14px; border-radius: 999px; }
+.facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin: 0; }
+.facts div { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 18px; }
+.facts dt { font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin: 0 0 4px; }
+.facts dd { margin: 0; font-family: var(--font-display); font-weight: 600; font-size: 1.15rem; }
+
+.skills { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; }
+.group { background: var(--surface); border: 1px solid var(--line); border-radius: 20px; padding: 24px; min-width: 0; }
+.group h3 { font-family: var(--font-display); font-size: 1.2rem; margin: 0 0 16px; }
+.group .stack { margin: 0; }
+
+/* Project cards */
+.projects { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 24px; }
+.card {
+  position: relative; cursor: pointer;
+  background: var(--bg); border: 1px solid var(--line); border-radius: 20px; padding: 28px;
+  display: flex; flex-direction: column; gap: 14px; min-width: 0;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+.card:hover { transform: translateY(-6px); box-shadow: 0 18px 40px rgba(255, 107, 0, 0.14); border-color: var(--accent); }
+.card:has(.open:focus-visible) { outline: 2px solid var(--accent); outline-offset: 3px; }
+.ico { width: 48px; height: 48px; border-radius: 14px; background: var(--accent-soft); color: var(--accent-text); display: grid; place-items: center; }
+.ico svg { width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.card h3 { font-family: var(--font-display); font-size: 1.3rem; margin: 0; }
+.card p { margin: 0; color: var(--muted); font-size: 15px; }
+.card .shots { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+.card .shots img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 8px; border: 1px solid var(--line); }
+.card .stack { margin: 0; }
+.card .stack li { font-size: 13px; padding: 4px 12px; background: var(--surface); border: 1px solid var(--line); color: var(--ink); }
+.open {
+  margin-top: auto; padding: 8px 0 0; background: none; border: 0; cursor: pointer; text-align: left;
+  font: 600 15px var(--font-body); color: var(--accent-text);
+}
+.open { text-decoration: none; }
+.open[hidden] { display: none; }
+.open::after { content: ""; position: absolute; inset: 0; border-radius: 20px; }
+.open:focus-visible { outline: none; }
+
+/* Timeline */
+.timeline { position: relative; list-style: none; margin: 0; padding: 0 0 0 36px; max-width: 760px; }
+.timeline::before { content: ""; position: absolute; left: 9px; top: 6px; bottom: 6px; width: 2px; background: var(--line); }
+.timeline li { position: relative; padding-bottom: 36px; }
+.timeline li:last-child { padding-bottom: 0; }
+.timeline li::before {
+  content: ""; position: absolute; left: -36px; top: 6px; width: 20px; height: 20px; border-radius: 50%;
+  background: var(--surface); border: 4px solid var(--accent);
+}
+.when { font-size: 13px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent-text); }
+.timeline h3 { font-family: var(--font-display); font-size: 1.25rem; margin: 4px 0; }
+.timeline p { margin: 0; color: var(--muted); }
+
+.contact { text-align: center; max-width: 620px; margin: 0 auto; }
+.contact p { color: var(--muted); margin: 0 0 24px; }
+.contact h2 { margin-bottom: 20px; }
+.email { display: block; font-family: var(--font-display); font-weight: 600; font-size: clamp(1.1rem, 4.6vw, 1.7rem); margin-bottom: 20px; overflow-wrap: anywhere; user-select: all; }
+.contact .cta { justify-content: center; }
+.contact .place { margin: 24px 0 0; font-size: 14px; }
+footer { padding-block: 28px calc(28px + env(safe-area-inset-bottom, 0px)); border-top: 1px solid var(--line); text-align: center; color: var(--muted); font-size: 14px; }
+
+/* Entrance and motion */
+.rise { animation: rise 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+.d1 { animation-delay: 0.08s; } .d2 { animation-delay: 0.16s; } .d3 { animation-delay: 0.24s; } .d4 { animation-delay: 0.34s; }
+.pop { animation: pop 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) 0.2s both; }
+@keyframes rise { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: none; } }
+@keyframes pop { from { opacity: 0; transform: scale(0.94); } to { opacity: 1; transform: none; } }
+@keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-9px); } }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+
+/* Tablet and phone */
+@media (max-width: 860px) {
+  .hero .wrap { grid-template-columns: minmax(0, 1fr); gap: 40px; padding-block: 48px 56px; }
+  .visual { order: -1; width: min(100%, 300px); }
+  .about { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+  section { padding-block: 56px; }
+  .burger { display: grid; place-items: center; }
+  .menu {
+    display: none; position: absolute; top: calc(100% + 1px); left: 0; right: 0; flex-direction: column; gap: 0;
+    background: var(--surface); border-bottom: 1px solid var(--line);
+    padding: 8px max(16px, env(safe-area-inset-right, 0px)) 16px max(16px, env(safe-area-inset-left, 0px));
+  }
+  .menu.open { display: flex; }
+  .menu a { padding: 14px 8px; border-radius: 8px; }
+}
+@media (max-width: 560px) {
+  .dh { padding: 20px 18px 14px; }
+  .db { padding: 20px 18px 24px; }
+  .kv { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+  .kv dd { margin-bottom: 10px; }
+  .lang button { padding: 7px 11px; }
+}
+@media (max-width: 420px) {
+  .tag { font-size: 12px; padding: 6px 12px; }
+  .t1 { left: 0; } .t2 { right: 0; } .t3 { left: 0; }
+}
+</style>
+</head>
+<body>
+
+<header class="bar">
+  <div class="wrap">
+    <a class="logo" href="#home">Yi Xuan<span>.</span></a>
+    <div class="right">
+      <nav class="menu" id="menu" aria-label="Sections" data-zh-aria="页面导航">
+        <a href="#home" data-zh="首页">Home</a>
+        <a href="#about" data-zh="关于我">About</a>
+        <a href="#skills" data-zh="技能">Skills</a>
+        <a href="#projects" data-zh="项目">Projects</a>
+        <a href="#experience" data-zh="经历">Experience</a>
+        <a href="#contact" data-zh="联系">Contact</a>
+      </nav>
+      <div class="lang" role="group" aria-label="Language" data-zh-aria="语言">
+        <button type="button" data-lang="en" aria-pressed="true">EN</button>
+        <button type="button" data-lang="zh" aria-pressed="false">CN</button>
+      </div>
+      <button class="burger" type="button" id="burger" aria-label="Open menu" data-zh-aria="打开菜单" aria-expanded="false" aria-controls="menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="hero" id="home">
+    <div class="wrap">
+      <div>
+        <p class="hello rise" data-zh="你好，我是">Hello, I'm</p>
+        <h1 class="rise d1">Choong Yi Xuan</h1>
+        <p class="role rise d2" data-zh="计算机科学学生 · <b>IT 支持与开发</b>">Computer Science student · <b>IT support &amp; development</b></p>
+        <p class="intro rise d3" data-zh="我在新纪元大学学院读计算机科学。我用 Java、HTML、CSS 和 JavaScript 做项目，也喜欢自己学习新工具。我正在寻找 2027 年 2 月 1 日至 4 月 23 日、为期 12 周的实习机会。">I study Computer Science at New Era University College. I build projects in Java, HTML, CSS and JavaScript, and I enjoy teaching myself new tools. I am looking for a 12-week internship from 1 February to 23 April 2027.</p>
+        <div class="cta rise d4">
+          <a class="btn" href="#projects" data-zh="查看我的项目">View my projects</a>
+          <a class="btn ghost" href="#contact" data-zh="联系我">Contact me</a>
+        </div>
+      </div>
+      <div class="visual pop">
+        <div class="avatar">
+          <!-- To use a photo: replace the <svg> below with <img src="me.jpg" alt="Choong Yi Xuan"> -->
+          <svg class="doodle" viewBox="0 0 100 100" role="img" aria-label="Stick figure drawing of Yi Xuan waving" data-zh-aria="Yi Xuan 挥手的简笔画小人">
+            <path class="ground" d="M26 92h50"/>
+            <circle class="face" cx="50" cy="34" r="13"/>
+            <path d="M41 28q2-10 11-9t8 9"/>
+            <circle class="dot" cx="45.5" cy="34" r="1.6"/><circle class="dot" cx="54.5" cy="34" r="1.6"/>
+            <path d="M46 40q4 3.5 8 0"/>
+            <path d="M50 47v23M50 55L35 65M50 55l15-7 5-11M50 70L40 91M50 70l10 21"/>
+          </svg>
+        </div>
+        <span class="tag t1" data-zh="自学能力强">Self-learner</span>
+        <span class="tag t2" data-zh="团队合作">Team player</span>
+        <span class="tag t3" data-zh="对 AI 感兴趣">Curious about AI</span>
+        <span class="tag t4" data-zh="善于解决问题">Problem solver</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="about" class="alt">
+    <div class="wrap">
+      <p class="kicker" data-zh="关于我">About</p>
+      <h2 data-zh="边做边学的学生">A student who learns by building</h2>
+      <div class="about">
+        <div>
+          <p data-zh="我正在攻读计算机科学文凭，将于 2027 年 9 月毕业，目前 CGPA 为 3.87，并获得了学优奖学金。">I am studying for a Diploma in Computer Science and will graduate in September 2027 with a CGPA of 3.87. I received the Academic Excellence Scholarship.</p>
+          <p data-zh="我修读的课程包括网页设计、Linux 系统管理、网络和智能系统。小组项目中，我负责好自己的部分并按时完成。我使用 ChatGPT 和 Claude 等 AI 工具辅助学习、提高效率，对 AI 尤其感兴趣。">My courses cover web design, Linux system administration, networking and intelligent systems. In group projects I take responsibility for my own part and finish it on time. I use AI tools such as ChatGPT and Claude to support my learning and work more efficiently, and I am especially interested in AI.</p>
+          <ul class="stack" aria-label="Tech stack" data-zh-aria="技术栈">
+            <li>Java</li><li>JavaFX</li><li>Python</li><li>SQL</li><li>HTML</li><li>CSS</li><li>Ubuntu Linux</li><li>Git</li>
+          </ul>
+        </div>
+        <dl class="facts">
+          <div><dt data-zh="就读专业">Studying</dt><dd data-zh="计算机科学文凭">Diploma in Computer Science</dd></div>
+          <div><dt data-zh="学校">School</dt><dd data-zh="新纪元大学学院">New Era University College</dd></div>
+          <div><dt>CGPA</dt><dd>3.87</dd></div>
+          <div><dt data-zh="语言">Languages</dt><dd data-zh="华语、马来文、英文">Mandarin, Malay, English</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="wrap">
+      <p class="kicker" data-zh="技能">Skills</p>
+      <h2 data-zh="我使用的技术">What I work with</h2>
+      <div class="skills">
+        <div class="group"><h3 data-zh="编程">Programming</h3><ul class="stack"><li>Java</li><li>JavaFX</li><li>Python</li></ul></div>
+        <div class="group"><h3 data-zh="网页与数据库">Web &amp; database</h3><ul class="stack"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>SQL</li></ul></div>
+        <div class="group"><h3 data-zh="系统与网络">Systems &amp; networking</h3><ul class="stack"><li>Windows</li><li>Ubuntu Linux</li><li>LAN / WAN</li><li data-zh="VLAN 与子网划分">VLAN &amp; subnetting</li><li>Cisco Packet Tracer</li><li data-zh="基本电脑维护">Basic PC maintenance</li></ul></div>
+        <div class="group"><h3 data-zh="工具">Tools</h3><ul class="stack"><li>Microsoft Office</li><li>Git</li><li>GitHub</li><li>ChatGPT</li><li>Claude</li><li>Gemini</li></ul></div>
+        <div class="group"><h3 data-zh="软技能">Soft skills</h3><ul class="stack"><li data-zh="团队合作">Teamwork</li><li data-zh="沟通能力">Communication</li><li data-zh="责任感">Responsibility</li><li data-zh="自学能力">Self-learning</li></ul></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects" class="alt">
+    <div class="wrap">
+      <p class="kicker" data-zh="项目">Projects</p>
+      <h2 data-zh="我做过的项目">Things I have built</h2>
+      <p class="hint" data-zh="点击「查看」打开对应项目。">Click View to open the project.</p>
+      <div class="projects">
+
+        <article class="card" data-p="garden">
+          <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="11" rx="4"/><path d="M8 10v5M5.5 12.5h5M15.5 11.5h.01M18 13.5h.01"/></svg></div>
+          <h3 data-zh="Garden – JavaFX 游戏">Garden – JavaFX game</h3>
+          <p data-zh="用 Java 和 JavaFX 开发的游戏，包含多个关卡、互动元素和小游戏。">A game I developed in Java with JavaFX. It has several game levels, interactive elements and mini-games.</p>
+          <div class="shots">
+            <img src="img/garden-level-1.png" width="622" height="343" loading="lazy" alt="Garden level 1: maze">
+            <img src="img/garden-level-2.png" width="430" height="237" loading="lazy" alt="Garden level 2: memory cards">
+            <img src="img/garden-level-3.png" width="430" height="237" loading="lazy" alt="Garden level 3: dodge trucks">
+          </div>
+          <ul class="stack"><li>Java</li><li>JavaFX</li></ul>
+          <a class="open" href="https://github.com/yi0823/the-garden" target="_blank" rel="noopener" data-zh="查看 →">View →</a>
+        </article>
+
+        <article class="card" data-p="wandernest">
+          <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/></svg></div>
+          <h3 data-zh="WanderNest – 旅游网站">WanderNest – Travel website</h3>
+          <p data-zh="小组项目：用 HTML、CSS 和 JavaScript 制作的旅游网站。我负责预订、付款，以及关于我们与联系页面。">A group project: a travel website built with HTML, CSS and JavaScript. I built the Booking, Payment and About &amp; Contact pages.</p>
+          <ul class="stack"><li>HTML</li><li>CSS</li><li>JavaScript</li></ul>
+          <a class="open" href="https://yi0823.github.io/wandernest/" target="_blank" rel="noopener" data-zh="查看 →">View →</a>
+        </article>
+
+        <article class="card" data-p="network">
+          <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="2.5"/><circle cx="5" cy="19" r="2.5"/><circle cx="19" cy="19" r="2.5"/><path d="M12 7.5v4M12 11.5L6.2 17M12 11.5L17.8 17"/></svg></div>
+          <h3 data-zh="诊所网络 – Packet Tracer">Clinic network – Packet Tracer</h3>
+          <p data-zh="课堂作业：用 VLSM 计算子网，并在 Cisco Packet Tracer 里搭建诊所网络拓扑和配置 VLAN。">A class assignment: I calculated VLSM subnets and built a clinic network topology with VLANs in Cisco Packet Tracer.</p>
+          <ul class="stack"><li>Cisco Packet Tracer</li><li>VLAN</li><li>VLSM</li></ul>
+        </article>
+
+        <article class="card" data-p="chatbot">
+          <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5h11a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H9l-4 3v-3H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z"/><path d="M19 9h1a1 1 0 0 1 1 1v7l-3-2h-4"/></svg></div>
+          <h3 data-zh="图书馆助手聊天机器人">Library assistant chatbot</h3>
+          <p data-zh="帮助用户查询图书馆信息的聊天机器人。我编写了常见问题内容，设计了借阅规则的决策树，并撰写了机器人的回复。">A chatbot that helps users find library information. I wrote the FAQ content, designed a decision tree for the borrowing rules and wrote the replies users see.</p>
+          <ul class="stack"><li>ChatBot.com</li><li data-zh="常见问题设计">FAQ design</li><li data-zh="决策树">Decision tree</li></ul>
+          <a class="open" href="" hidden target="_blank" rel="noopener" data-zh="查看 →">View →</a>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <section id="experience">
+    <div class="wrap">
+      <p class="kicker" data-zh="经历">Experience</p>
+      <h2 data-zh="学历、经历与实习">Education, experience and internship</h2>
+      <ol class="timeline">
+        <li>
+          <span class="when" data-zh="2024 年 6 月">June 2024</span>
+          <h3 data-zh="开始就读计算机科学文凭">Started Diploma in Computer Science</h3>
+          <p data-zh="新纪元大学学院。课程包括网页设计、Linux 系统管理、网络和智能系统。获得学优奖学金，CGPA 3.87。">New Era University College. Courses include web design, Linux system administration, networking and intelligent systems. Recipient of the Academic Excellence Scholarship, CGPA 3.87.</p>
+        </li>
+        <li>
+          <span class="when" data-zh="2025 年 11 月 1 日">1 November 2025</span>
+          <h3 data-zh="义务小裁判 – 第 17 届 STEAM &amp; Robothon Challenge 2025">Volunteer junior judge – 17th STEAM &amp; Robothon Challenge 2025</h3>
+          <p data-zh="在八打灵再也 Bandar Utama 的 SJKC Puay Chai 2。我为参赛者评分，并记录他们的成绩。">At SJKC Puay Chai 2, Bandar Utama, Petaling Jaya. I gave scores to the participants and recorded their results.</p>
+        </li>
+        <li>
+          <span class="when" data-zh="2027 年 2 月 1 日 – 4 月 23 日">1 February – 23 April 2027</span>
+          <h3 data-zh="正在寻找实习">Looking for an internship</h3>
+          <p data-zh="为期 12 周的 IT 实习，希望在真实的工作环境中学习 IT 支持、网络和编程，以及新的技能和技术。">A 12-week IT internship where I can learn IT support, networking and programming, and other new skills and technologies, in a real working environment.</p>
+        </li>
+        <li>
+          <span class="when" data-zh="2027 年 9 月">September 2027</span>
+          <h3 data-zh="毕业">Graduation</h3>
+          <p data-zh="计算机科学文凭。如果有机会，我希望毕业后加入实习的公司。">Diploma in Computer Science. I would be glad to join my internship company after I graduate, if there is an opportunity.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="contact" class="alt">
+    <div class="wrap">
+      <div class="contact">
+        <p class="kicker" data-zh="联系">Contact</p>
+        <h2 data-zh="一起合作吧">Let's work together</h2>
+        <p data-zh="欢迎和我聊聊实习机会。给我发邮件，我会尽快回复。">I would love to hear about internship opportunities. Send me an email and I will reply as soon as I can.</p>
+        <span class="email" id="email">yixuanchoong0823@gmail.com</span>
+        <div class="cta">
+          <button class="btn" type="button" id="copy" data-zh="复制邮箱">Copy email</button>
+          <a class="btn ghost" id="gh" href="#" target="_blank" rel="noopener" hidden>GitHub</a>
+        </div>
+        <p class="place" data-zh="Puchong Utama, 雪兰莪, 马来西亚">Puchong Utama, Selangor, Malaysia</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>© 2026 Choong Yi Xuan</footer>
+
+
+<script>
+(function () {
+  // Put your GitHub profile link here to show a GitHub button in the Contact section.
+  var GITHUB_URL = "https://github.com/yi0823";
+
+  var UI = {
+    en: { na: "Not added yet", overview: "Overview", does: "What it does", info: "Project info", role: "My role", code: "Source code", demo: "Demo / download", link: "Open link ↗", close: "Close", copy: "Copy email", manual: "Select the email and copy it", copied: "Copied" },
+    zh: { na: "还没添加", overview: "项目简介", does: "项目内容", info: "项目信息", role: "我的角色", code: "源代码", demo: "演示 / 下载", link: "打开链接 ↗", close: "关闭", copy: "复制邮箱", manual: "请选中邮箱后手动复制", copied: "已复制" }
+  };
+
+  var lang = "en";
+  try { var saved = localStorage.getItem("lang"); if (saved === "zh" || saved === "en") lang = saved; } catch (e) {}
+
+  function applyLang() {
+    document.documentElement.lang = lang === "zh" ? "zh-CN" : "en";
+    document.querySelectorAll("[data-zh]").forEach(function (el) {
+      if (!el.hasAttribute("data-en")) el.setAttribute("data-en", el.innerHTML);
+      el.innerHTML = lang === "zh" ? el.getAttribute("data-zh") : el.getAttribute("data-en");
+    });
+    document.querySelectorAll("[data-zh-aria]").forEach(function (el) {
+      if (!el.hasAttribute("data-en-aria")) el.setAttribute("data-en-aria", el.getAttribute("aria-label"));
+      el.setAttribute("aria-label", lang === "zh" ? el.getAttribute("data-zh-aria") : el.getAttribute("data-en-aria"));
+    });
+    document.querySelectorAll(".lang button").forEach(function (b) {
+      b.setAttribute("aria-pressed", b.getAttribute("data-lang") === lang ? "true" : "false");
+    });
+  }
+  document.querySelectorAll(".lang button").forEach(function (b) {
+    b.addEventListener("click", function () {
+      lang = b.getAttribute("data-lang");
+      try { localStorage.setItem("lang", lang); } catch (e) {}
+      applyLang();
+    });
+  });
+
+  var gh = document.getElementById("gh");
+  if (GITHUB_URL) { gh.href = GITHUB_URL; gh.hidden = false; }
+
+  var burger = document.getElementById("burger");
+  var menu = document.getElementById("menu");
+  function setMenu(open) {
+    menu.classList.toggle("open", open);
+    burger.setAttribute("aria-expanded", open ? "true" : "false");
+  }
+  burger.addEventListener("click", function () { setMenu(!menu.classList.contains("open")); });
+  menu.addEventListener("click", function (e) { if (e.target.tagName === "A") setMenu(false); });
+
+  var copy = document.getElementById("copy");
+  copy.addEventListener("click", function () {
+    function done(ok) {
+      copy.textContent = ok ? UI[lang].copied : UI[lang].manual;
+      setTimeout(applyLang, 2000);
+    }
+    try {
+      navigator.clipboard.writeText(document.getElementById("email").textContent).then(function () { done(true); }, function () { done(false); });
+    } catch (e) { done(false); }
+  });
+
+  applyLang();
+})();
+</script>
+</body>
+</html>
